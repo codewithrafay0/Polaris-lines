@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLARIS | CONTACT</title>
+
+    <!-- Using a placeholder for the favicon -->
+    <link rel="icon" href="polarisfinal-removebg-preview.png" type="image/png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+      REMOVED Bootstrap CSS: 
+      All styling is now handled by Tailwind CSS and the custom <style> block below.
+    -->
+    
+    <style>
+        /* Custom base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom style for the sticky nav on scroll */
+        #navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(8px);
+        }
+
+        /* JS-powered fade-in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Desktop dropdown (Tailwind `group` utility is used in HTML) */
+        .group:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- 
+      ==================================================
+      Header & Navigation Bar
+      - Identical to other pages, "Contact" is set to active
+      ================================================== 
+    -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 flex items-center">
+                    <img class="h-10 w-auto" src="polarisfinal-removebg-preview.png" alt="Polaris Lines Logo">
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="index.html" class="text-gray-700 font-semibold hover:text-blue-700 transition-colors">Home</a>
+                    
+                    <!-- Services Dropdown (Simplified for static HTML/Tailwind) -->
+                    <div class="relative group">
+                        <button class="nav-link-hover text-lg font-semibold hover:text-polaris-blue focus:outline-none">
+                            Services
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 rounded-md shadow-xl bg-black ring-1 ring-black ring-opacity-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-95 group-hover:scale-100 origin-top-right">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="AirFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Air Freight</a>
+                                <a href="SeaFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Sea Freight</a>
+                                <a href="RoadFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Road Freight</a>
+                                <a href="Warehouse.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Warehouse</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="About.html" class="text-gray-700 font-medium hover:text-blue-700 transition-colors">About</a>
+                    <a href="Contact.html" class="text-blue-700 font-semibold transition-colors">Contact</a>
+                </div>
+                
+                <!-- Right side: CTA and Mobile Menu Button -->
+                <div class="flex items-center">
+                    <a href="Contact.html" class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-all">
+                        Get a Quote
+                    </a>
+                    <button id="menu-open-btn" type="button" class="md:hidden ml-4 p-2 inline-flex items-center justify-center rounded-md text-gray-600 hover:text-gray-800 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 
+      ==================================================
+      Mobile Menu (Full Screen Overlay)
+      - Identical to other pages, "Contact" is set to active
+      ================================================== 
+    -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white text-gray-900 transform transition-transform duration-300 ease-in-out -translate-x-full md:hidden">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-full flex flex-col">
+            <!-- Menu Header (Logo + Close Button) -->
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex-shrink-0 flex items-center">
+                    <img class="h-10 w-auto" src="polarisfinal-removebg-preview.png" alt="Polaris Lines Logo">
+                </a>
+                <button id="menu-close-btn" type="button" class="p-2 inline-flex items-center justify-center rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span class="sr-only">Close main menu</span>
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Menu Links -->
+            <div class="flex-grow flex flex-col justify-center items-center -mt-16">
+                <nav class="flex flex-col items-center space-y-6">
+                    <a href="index.html" class="text-2xl font-medium text-gray-800 hover:text-blue-700">Home</a>
+                    <!-- Mobile Services Accordion -->
+                    <div class="w-full text-center">
+                        <button id="mobile-services-toggle" class="text-2xl font-medium text-gray-800 hover:text-blue-700 inline-flex items-center">
+                            Services
+                            <svg id="mobile-arrow" class="ml-2 h-6 w-6 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="mobile-services-links" class="hidden mt-4 space-y-4">
+                            <a href="AirFreight.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Air Freight</a>
+                            <a href="SeaFreight.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Sea Freight</a>
+                            <a href="RoadFreight.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Road Freight</a>
+                            <a href="Warehouse.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Warehouse</a>
+                        </div>
+                    </div>
+                    <a href="About.html" class="text-2xl font-medium text-gray-800 hover:text-blue-700">About</a>
+                    <a href="Contact.html" class="text-2xl font-semibold text-blue-700">Contact</a>
+                    <a href="Contact.html" class="mt-8 inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-all">
+                        Get a Quote
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- 
+          ==================================================
+          Page Hero
+          ================================================== 
+        -->
+        <section class="pt-32 pb-16 bg-blue-800 text-white">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h1 class="fade-in text-4xl font-bold">Get in Touch</h1>
+                <p class="fade-in mt-2 text-xl text-blue-200" style="transition-delay: 100ms;">
+                    We're here to help with all your logistics needs.
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+          ==================================================
+          Contact Form & Info Section
+          - Redesigned into a 2-column layout
+          - All original info and form fields are preserved
+          ================================================== 
+        -->
+        <section class="py-20 bg-slate-50">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    
+                    <!-- Column 1: Contact Form -->
+                    <div class="fade-in bg-white p-8 rounded-lg shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6">Send Us a Message</h2>
+                        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                            
+                            <!-- Your web3forms access key -->
+                            <input type="hidden" name="access_key" value="af9ba230-5e23-4824-844c-37dbda188456">
+                            
+                            <!-- Name -->
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Your Name:" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                            </div>
+                            
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="email" name="email" placeholder="Your E-mail:" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                            </div>
+
+                            <!-- Subject -->
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                                <input type="text" id="subject" name="subject" placeholder="Subject:" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                            </div>
+                            
+                            <!-- Contact No -->
+                            <div>
+                                <label for="contact" class="block text-sm font-medium text-gray-700">Contact No</label>
+                                <input type="text" id="contact" name="Contact" placeholder="Your Contact:" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                                <textarea id="message" name="message" placeholder="Drop Your Message:" rows="4" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div>
+                                <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent bg-blue-700 py-3 px-6 text-base font-medium text-white shadow-sm hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all">
+                                    Send
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Column 2: Contact Info -->
+                    <div class="fade-in" style="transition-delay: 150ms;">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6">Reach Us</h2>
+                        <p class="text-lg text-gray-600 mb-8">
+                            We're available at our head office in Karachi. Feel free to call, email, or visit us.
+                        </p>
+
+                        <div class="space-y-6">
+                            <!-- Location -->
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /> </svg>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-semibold text-gray-900">Location</h3>
+                                    <p class="mt-1 text-gray-600">701, 7th Floor, Emarah Suites, Block- A, SMCHS, Opposite FTC Building, Main Shahra-e-Faisal, Karachi, Pakistan.</p>
+                                </div>
+                            </div>
+
+                            <!-- Contact -->
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /> </svg>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-semibold text-gray-900">Contact</h3>
+                                    <p class="mt-1 text-gray-600">+92-333-3254352</p>
+                                    <p class="text-gray-600">+92-319-POLARIS(7652747)</p>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /> </svg>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-semibold text-gray-900">Email</h3>
+                                    <p class="mt-1 text-gray-600">info@polaris-lines.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ==================================================
+          Map Section
+          - Preserved your exact map iframe
+          ================================================== 
+        -->
+        <section class="bg-white">
+            <div class="fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.1191612706507!2d67.04984567529662!3d24.859779445284982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33fa2b7b30a17%3A0x158ed1b3907f275c!2sEmarah%20Suites!5e0!3m2!1sen!2s!4v1732181029838!5m2!1sen!2s" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- 
+      ==================================================
+      Footer
+      - Identical to the homepage for consistency
+      ================================================== 
+    -->
+    <footer class="bg-gray-900 text-gray-400">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+                <!-- Column 1: Logo & About -->
+                <div class="col-span-2 lg:col-span-2">
+                    <a href="index.html" class="flex-shrink-0 flex items-center">
+                        <img class="h-10 w-auto" src="https://placehold.co/200x50/FFFFFF/333333?text=POLARIS&font=inter&fw=700" alt="Polaris Lines Logo">
+                    </a>
+                    <p class="mt-4 text-sm max-w-xs">
+                        Transforming global logistics through innovative solutions and exceptional service.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="index.html" class="text-sm hover:text-white transition-colors">Home</a></li>
+                        <li><a href="About.html" class="text-sm hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="Contact.html" class="text-sm hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Services -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">Services</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="AirFreight.html" class="text-sm hover:text-white transition-colors">Air Freight</a></li>
+                        <li><a href="SeaFreight.html" class="text-sm hover:text-white transition-colors">Sea Freight</a></li>
+                        <li><a href="RoadFreight.html" class="text-sm hover:text-white transition-colors">Road Freight</a></li>
+                        <li><a href="Warehouse.html" class="text-sm hover:text-white transition-colors">Warehousing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact -->
+                <div class="col-span-2 md:col-span-1">
+                    <h4 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">Contact Info</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li>701, 7th Floor, Emarah Suites, Block- A, SMCHS, Opposite FTC Building,
+Main Shahra-e-Faisal, Karachi, Pakistan.</li>
+                        <li><a href="tel:+1234567890" class="hover:text-white transition-colors">+92-333-3254352<br>
++92-319-POLARIS(7652747)</a></li>
+                        <li><a href="mailto:info@polaris-lines.com" class="hover:text-white transition-colors">info@polaris-lines.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            
+            <!-- Bottom Bar -->
+            <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+                <p class="text-sm">&copy; 2025 Polaris Lines. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 
+      ==================================================
+      JavaScript
+      - Handles Mobile Menu, Sticky Nav, and Animations
+      ================================================== 
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Mobile Menu Toggle ---
+            const menuOpenBtn = document.getElementById('menu-open-btn');
+            const menuCloseBtn = document.getElementById('menu-close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const openMenu = () => {
+                mobileMenu.classList.remove('-translate-x-full');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            };
+            
+            const closeMenu = () => {
+                mobileMenu.classList.add('-translate-x-full');
+                document.body.style.overflow = ''; // Restore scrolling
+            };
+
+            menuOpenBtn.addEventListener('click', openMenu);
+            menuCloseBtn.addEventListener('click', closeMenu);
+            
+            // --- Mobile Services Sub-menu ---
+            const servicesToggle = document.getElementById('mobile-services-toggle');
+            const servicesLinks = document.getElementById('mobile-services-links');
+            const mobileArrow = document.getElementById('mobile-arrow');
+            
+            servicesToggle.addEventListener('click', (e) => {
+                servicesLinks.classList.toggle('hidden');
+                mobileArrow.classList.toggle('rotate-180');
+            });
+
+            // --- Sticky Nav on Scroll ---
+            const navbar = document.getElementById('navbar');
+            const onScroll = () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll);
+
+            // --- Scroll-triggered Fade-in Animations ---
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target); // Animate only once
+                        }
+                    });
+                }, {
+                    threshold: 0.1 // Trigger when 10% of the element is visible
+                });
+                
+                fadeInElements.forEach(el => {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback for older browsers (just show the elements)
+                fadeInElements.forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

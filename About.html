@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLARIS | ABOUT</title>
+
+    <!-- Using a placeholder for the favicon -->
+    <link rel="icon" href="polarisfinal-removebg-preview.png" type="image/png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+      REMOVED Bootstrap CSS: 
+      All styling is now handled by Tailwind CSS and the custom <style> block below.
+    -->
+    
+    <style>
+        /* Custom base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom style for the sticky nav on scroll */
+        #navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(8px);
+        }
+
+        /* JS-powered fade-in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Desktop dropdown (Tailwind `group` utility is used in HTML) */
+        .group:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- 
+      ==================================================
+      Header & Navigation Bar
+      - Identical to the homepage for consistency
+      ================================================== 
+    -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 flex items-center">
+                    <img class="h-10 w-auto" src="polarisfinal-removebg-preview.png" alt="Polaris Lines Logo">
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="index.html" class="text-gray-700 font-semibold hover:text-blue-700 transition-colors">Home</a>
+                    
+                    <!-- Services Dropdown (Simplified for static HTML/Tailwind) -->
+                    <div class="relative group">
+                        <button class="nav-link-hover text-lg font-semibold hover:text-polaris-blue focus:outline-none">
+                            Services
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 rounded-md shadow-xl bg-black ring-1 ring-black ring-opacity-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-95 group-hover:scale-100 origin-top-right">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="AirFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Air Freight</a>
+                                <a href="SeaFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Sea Freight</a>
+                                <a href="RoadFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Road Freight</a>
+                                <a href="Warehouse.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Warehouse</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="About.html" class="text-blue-700 font-semibold transition-colors">About</a>
+                    <a href="Contact.html" class="text-gray-700 font-medium hover:text-blue-700 transition-colors">Contact</a>
+                </div>
+                
+                <!-- Right side: CTA and Mobile Menu Button -->
+                <div class="flex items-center">
+                    <a href="Contact.html" class="hidden md:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-all">
+                        Get a Quote
+                    </a>
+                    <button id="menu-open-btn" type="button" class="md:hidden ml-4 p-2 inline-flex items-center justify-center rounded-md text-gray-600 hover:text-gray-800 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 
+      ==================================================
+      Mobile Menu (Full Screen Overlay)
+      - Identical to the homepage for consistency
+      ================================================== 
+    -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white text-gray-900 transform transition-transform duration-300 ease-in-out -translate-x-full md:hidden">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-full flex flex-col">
+            <!-- Menu Header (Logo + Close Button) -->
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex-shrink-0 flex items-center">
+                    <img class="h-10 w-auto" src="polarisfinal-removebg-preview.png" alt="Polaris Lines Logo">
+                </a>
+                <button id="menu-close-btn" type="button" class="p-2 inline-flex items-center justify-center rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span class="sr-only">Close main menu</span>
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Menu Links -->
+            <div class="flex-grow flex flex-col justify-center items-center -mt-16">
+                <nav class="flex flex-col items-center space-y-6">
+                    <a href="index.html" class="text-2xl font-medium text-gray-800 hover:text-blue-700">Home</a>
+                    <!-- Mobile Services Accordion -->
+                    <div class="w-full text-center">
+                        <button id="mobile-services-toggle" class="text-2xl font-medium text-gray-800 hover:text-blue-700 inline-flex items-center">
+                            Services
+                            <svg id="mobile-arrow" class="ml-2 h-6 w-6 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="mobile-services-links" class="hidden mt-4 space-y-4">
+                            <a href="AirFreight.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Air Freight</a>
+                            <a href="SeaFreight.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Sea Freight</a>
+                            <a href="RoadFreight.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Road Freight</a>
+                            <a href="Warehouse.html" class="text-lg font-medium text-gray-600 hover:text-blue-700 block">Warehouse</a>
+                        </div>
+                    </div>
+                    <a href="About.html" class="text-2xl font-semibold text-blue-700">About</a>
+                    <a href="Contact.html" class="text-2xl font-medium text-gray-800 hover:text-blue-700">Contact</a>
+                    <a href="Contact.html" class="mt-8 inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-all">
+                        Get a Quote
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- 
+          ==================================================
+          Page Hero
+          - A simple, clean hero to introduce the page
+          ================================================== 
+        -->
+        <section class="pt-32 pb-16 bg-blue-800 text-white">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h1 class="fade-in text-4xl font-bold">About Polaris Lines</h1>
+                <p class="fade-in mt-2 text-xl text-blue-200" style="transition-delay: 100ms;">
+                    Our story, our values, our commitment.
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+          ==================================================
+          Company Profile Section
+          - Redesigns your "Company Profile" content
+          - Uses a modern 2-column layout
+          ================================================== 
+        -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Text Column -->
+                    <div class="fade-in">
+                        <h2 class="text-base font-semibold text-blue-700 uppercase tracking-wide">Our Story</h2>
+                        <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                            Our Company Profile
+                        </p>
+                        <p class="mt-6 text-lg text-gray-600">
+                            POLARIS SHIPPING LINES, established in 2012, has grown into a trusted leader in the field of freight and logistics. Based in Karachi, Pakistan, our company specializes in providing seamless sea, road, and airfreight services, along with state-of-the-art warehousing solutions.
+                        </p>
+                        <p class="mt-4 text-lg text-gray-600">
+                            With over a decade of experience, we have built a reputation for reliability, efficiency, and customer-centric service. Our logistics solutions are designed to meet diverse business needs, ensuring timely and cost-effective delivery across global markets.
+                        </p>
+                    </div>
+                    <!-- Image Column -->
+                    <div class="fade-in" style="transition-delay: 100ms;">
+                        <img class="rounded-lg shadow-xl w-full h-full object-cover" src="polarisfinal-removebg-preview.png" alt="Polaris Lines Team">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ==================================================
+          Why Choose Us Section
+          - Redesigns your "Why Choose Us" list
+          - Uses a clean, icon-based feature layout
+          ================================================== 
+        -->
+        <section class="py-20 bg-slate-50">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="fade-in text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                        Why Choose Us?
+                    </h2>
+                    <p class="fade-in mt-4 max-w-2xl mx-auto text-lg text-gray-600">
+                        Reasons to partner with Polaris Shipping Lines.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Image Column -->
+                    <div class="fade-in">
+                        <img class="rounded-lg shadow-xl" src="2151468884.jpg" alt="Global Logistics Network">
+                    </div>
+                    
+                    <!-- Icon List Column -->
+                    <div class="space-y-8">
+                        <!-- Feature 1 -->
+                        <div class="flex fade-in" style="transition-delay: 100ms;">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                    <!-- Icon: Map Pin -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /> </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-900">Strategic Location</h3>
+                                <p class="mt-1 text-gray-600">Situated in Karachi, we are positioned to manage both domestic and international logistics.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="flex fade-in" style="transition-delay: 200ms;">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                    <!-- Icon: Users -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-2.121l-2.28 2.28A5.965 5.965 0 0113 18c0-1.657.672-3.157 1.757-4.243l.1-.1 2.28-2.28A3 3 0 0017 9V7h-2v2a1 1 0 01-1 1h-2a1 1 0 01-1-1V7H9v2a1 1 0 01-1 1H6a1 1 0 01-1-1V7H3v2a3 3 0 002.121 2.879l2.28 2.28.1.1A5.965 5.965 0 0111 18c0 1.657-.672 3.157-1.757 4.243L7.12 19.121A3 3 0 002 22v-2h5" /> </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-900">Customer Focus</h3>
+                                <p class="mt-1 text-gray-600">Our team is dedicated to understanding and exceeding customer expectations with personalized service.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="flex fade-in" style="transition-delay: 300ms;">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                    <!-- Icon: Lightbulb -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 11-8.486-3.794M12 18v2m3.172-11.172a5 5 0 01-2.27 12.071" /> </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-900">Innovative Solutions</h3>
+                                <p class="mt-1 text-gray-600">We leverage advanced technologies to optimize logistics and supply chain operations for our clients.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 4 -->
+                        <div class="flex fade-in" style="transition-delay: 400ms;">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                    <!-- Icon: Leaf -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.121L7.5 21M12 17.25v2.625a3 3 0 01-3 3H7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /> <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75A6.75 6.75 0 0018.75 12H12v6.75z" /> <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75V12h8.25A6.75 6.75 0 0012 3.75z" /> </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-900">Sustainability Commitment</h3>
+                                <p class="mt-1 text-gray-600">We embrace eco-friendly practices to minimize environmental impact and promote sustainability.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ==================================================
+          Quote Section
+          - Redesigns your "quote" box
+          ================================================== 
+        -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+                <blockquote class="fade-in text-center">
+                    <svg class="w-16 h-16 mx-auto mb-6 text-gray-200" fill="currentColor" viewBox="0 0 40 40" aria-hidden="true">
+                        <path d="M14.017 17.02c-3.13 0-5.235 2.105-5.235 5.235s2.105 5.235 5.235 5.235c3.13 0 5.235-2.105 5.235-5.235 0-3.13-2.105-5.235-5.235-5.235zm18.823 0c-3.13 0-5.235 2.105-5.235 5.235s2.105 5.235 5.235 5.235c3.13 0 5.235-2.105 5.235-5.235 0-3.13-2.105-5.235-5.235-5.235z"></path>
+                    </svg>
+                    <p class="text-2xl sm:text-3xl font-medium text-gray-800 italic">
+                        "At POLARIS SHIPPING LINES, our mission is to empower businesses by delivering customized logistics solutions with unmatched precision and reliability."
+                    </p>
+                    <cite class="block mt-6 text-lg font-semibold text-gray-900">
+                        — Polaris Shipping Lines
+                    </cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- 
+          ==================================================
+          Services Teaser Section
+          - Replaces the 4 buttons with the consistent component
+          ================================================== 
+        -->
+        <section class="py-20 bg-slate-50">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="fade-in text-base font-semibold text-blue-700 uppercase tracking-wide">Our Capabilities</h2>
+                    <p class="fade-in mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                        Our Core Services
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+                    <!-- Service Card: Air -->
+                    <div class="fade-in p-6 bg-white rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-md bg-blue-100 text-blue-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold text-gray-900">Air Freight</h3>
+                        <p class="mt-2 text-base text-gray-600">Rapid and secure air cargo solutions, tailored to time-sensitive shipments.</p>
+                        <a href="AirFreight.html" class="mt-4 inline-block font-medium text-blue-700 hover:text-blue-800">Learn More &rarr;</a>
+                    </div>
+
+                    <!-- Service Card: Sea -->
+                    <div class="fade-in p-6 bg-white rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" style="transition-delay: 100ms;">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-md bg-blue-100 text-blue-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V17a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m5-9l7 7-7 7m10-4a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.9,18.39A1.001,1.001,0,0,0,20,18H4a1,1,0,0,0-1,1,1,1,0,0,0,1,1H20a1,1,0,0,0,.9-.61,1,1,0,0,0-.1-1M4,17.62V13m16,4.62V13" /><path stroke-linecap="round" stroke-linejoin="round" d="M3,3l2,8h14l2-8H3z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12,3v8" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold text-gray-900">Sea Freight</h3>
+                        <p class="mt-2 text-base text-gray-600">Handling containerized, bulk, and project cargo for smooth shipping.</p>
+                         <a href="SeaFreight.html" class="mt-4 inline-block font-medium text-blue-700 hover:text-blue-800">Learn More &rarr;</a>
+                    </div>
+                    
+                    <!-- Service Card: Road -->
+                    <div class="fade-in p-6 bg-white rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" style="transition-delay: 200ms;">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-md bg-blue-100 text-blue-700">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M5 18H3c-1.105 0-2-.895-2-2V7c0-1.105.895-2 2-2h12v13H5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M14 5h4c1.105 0 2 .895 2 2v11h-6V5z" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold text-gray-900">Road Freight</h3>
+                        <p class="mt-2 text-base text-gray-600">Efficient inland transportation services, connecting businesses nationwide.</p>
+                         <a href="RoadFreight.html" class="mt-4 inline-block font-medium text-blue-700 hover:text-blue-800">Learn More &rarr;</a>
+                    </div>
+
+                    <!-- Service Card: Warehouse -->
+                    <div class="fade-in p-6 bg-white rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" style="transition-delay: 300ms;">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-md bg-blue-100 text-blue-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4-8-4m16 0v10l-8 4-8-4V7" /><path stroke-linecap="round" stroke-linejoin="round"d="M4 7v10l8 4 8-4V7L12 3 4 7z" /></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold text-gray-900">Warehousing</h3>
+                        <p class="mt-2 text-base text-gray-600">Fully equipped warehouses offering storage, inventory, and distribution.</p>
+                         <a href="Warehouse.html" class="mt-4 inline-block font-medium text-blue-700 hover:text-blue-800">Learn More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ==================================================
+          Call to Action Section
+          - A strong, final CTA to guide the user
+          ================================================== 
+        -->
+        <section class="bg-blue-700">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
+                <h2 class="fade-in text-3xl font-bold text-white">
+                    Ready to Partner With Us?
+                </h2>
+                <p class="fade-in mt-4 text-lg text-blue-100">
+                    Let our team of experts handle your logistics needs.
+                </p>
+                <div class="fade-in mt-8">
+                    <a href="Contact.html" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-700 bg-white hover:bg-gray-100 transition-all">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+      ==================================================
+      Footer
+      - Identical to the homepage for consistency
+      ================================================== 
+    -->
+    <footer class="bg-gray-900 text-gray-400">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+                <!-- Column 1: Logo & About -->
+                <div class="col-span-2 lg:col-span-2">
+                    <a href="index.html" class="flex-shrink-0 flex items-center">
+                        <img class="h-10 w-auto" src="polarisfinal-removebg-preview.png" alt="Polaris Lines Logo">
+                    </a>
+                    <p class="mt-4 text-sm max-w-xs">
+                        Transforming global logistics through innovative solutions and exceptional service.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="index.html" class="text-sm hover:text-white transition-colors">Home</a></li>
+                        <li><a href="About.html" class="text-sm hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="Contact.html" class="text-sm hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Services -->
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">Services</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="AirFreight.html" class="text-sm hover:text-white transition-colors">Air Freight</a></li>
+                        <li><a href="SeaFreight.html" class="text-sm hover:text-white transition-colors">Sea Freight</a></li>
+                        <li><a href="RoadFreight.html" class="text-sm hover:text-white transition-colors">Road Freight</a></li>
+                        <li><a href="Warehouse.html" class="text-sm hover:text-white transition-colors">Warehousing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact -->
+                <div class="col-span-2 md:col-span-1">
+                    <h4 class="text-sm font-semibold text-gray-200 uppercase tracking-wider">Contact Info</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li>701, 7th Floor, Emarah Suites, Block- A, SMCHS, Opposite FTC Building,
+Main Shahra-e-Faisal, Karachi, Pakistan.</li>
+                        <li><a href="tel:+1234567890" class="hover:text-white transition-colors">+92-333-3254352<br>
++92-319-POLARIS(7652747)</a></li>
+                        <li><a href="mailto:info@polaris-lines.com" class="hover:text-white transition-colors">info@polaris-lines.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+                <p class="text-sm">&copy; 2025 Polaris Lines. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 
+      ==================================================
+      JavaScript
+      - Handles Mobile Menu, Sticky Nav, and Animations
+      - Carousel JS removed as it's not needed here
+      ================================================== 
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Mobile Menu Toggle ---
+            const menuOpenBtn = document.getElementById('menu-open-btn');
+            const menuCloseBtn = document.getElementById('menu-close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const openMenu = () => {
+                mobileMenu.classList.remove('-translate-x-full');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            };
+            
+            const closeMenu = () => {
+                mobileMenu.classList.add('-translate-x-full');
+                document.body.style.overflow = ''; // Restore scrolling
+            };
+
+            menuOpenBtn.addEventListener('click', openMenu);
+            menuCloseBtn.addEventListener('click', closeMenu);
+            
+            // --- Mobile Services Sub-menu ---
+            const servicesToggle = document.getElementById('mobile-services-toggle');
+            const servicesLinks = document.getElementById('mobile-services-links');
+            const mobileArrow = document.getElementById('mobile-arrow');
+            
+            servicesToggle.addEventListener('click', (e) => {
+                servicesLinks.classList.toggle('hidden');
+                mobileArrow.classList.toggle('rotate-180');
+            });
+
+            // --- Sticky Nav on Scroll ---
+            const navbar = document.getElementById('navbar');
+            const onScroll = () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll);
+
+            // --- Scroll-triggered Fade-in Animations ---
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target); // Animate only once
+                        }
+                    });
+                }, {
+                    threshold: 0.1 // Trigger when 10% of the element is visible
+                });
+                
+                fadeInElements.forEach(el => {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback for older browsers (just show the elements)
+                fadeInElements.forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

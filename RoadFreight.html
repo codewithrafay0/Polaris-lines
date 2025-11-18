@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Using a placeholder for the favicon -->
+    <link rel="icon" href="polarisfinal-removebg-preview.png" type="image/png">
+    <title>POLARIS | ROADFREIGHT</title>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'polaris-blue': '#00a2ff',
+                        'polaris-dark': '#3a5a5f',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* General body styling and default font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fb; /* Soft light background */
+            min-height: 100vh;
+        }
+
+        /* Custom hover effect for navigation links */
+        .nav-link-hover {
+            color: #1f2937; /* Default text color */
+            transition: color 0.3s ease;
+        }
+        .nav-link-hover:hover {
+            color: #00a2ff; /* Polaris blue on hover */
+        }
+
+        /* Custom card shadow for the main content block */
+        .card-shadow {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Hide mobile menu by default */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px; /* Adjust based on content height */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation (Converted to Tailwind) -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo -->
+                <a href="polarisfinal-removebg-preview.png" class="flex items-center space-x-3">
+                    <!-- Placeholder for Logo -->
+                    <img src="polarisfinal-removebg-preview.png" 
+                         alt="Polaris Logo" 
+                         class="h-10 w-auto rounded-md shadow-md">
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex md:space-x-8">
+                    <a href="index.html" class="nav-link-hover text-lg font-semibold hover:text-polaris-blue">Home</a>
+                    
+                    <!-- Services Dropdown (Simplified for static HTML/Tailwind) -->
+                    <div class="relative group">
+                        <button class="nav-link-hover text-lg font-semibold hover:text-polaris-blue focus:outline-none">
+                            Services
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 rounded-md shadow-xl bg-white ring-1 ring-black ring-opacity-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-95 group-hover:scale-100 origin-top-right">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="AirFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Air Freight</a>
+                                <a href="SeaFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Sea Freight</a>
+                                <a href="RoadFreight.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Road Freight</a>
+                                <a href="Warehouse.html" class="block px-4 py-2 text-md text-gray-700 hover:bg-polaris-blue hover:text-white rounded-md transition-colors duration-200">Warehouse</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="About.html" class="nav-link-hover text-lg font-semibold hover:text-polaris-blue">About</a>
+                    <a href="Contact.html" class="nav-link-hover text-lg font-semibold hover:text-polaris-blue">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-polaris-blue hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-polaris-blue" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-100">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-polaris-blue hover:text-white">Home</a>
+                <!-- Mobile Services Dropdown (Simple list) -->
+                <div class="pt-2">
+                    <p class="px-3 py-2 text-sm font-semibold text-polaris-dark">Services:</p>
+                    <a href="AirFreight.html" class="block px-6 py-1 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-polaris-blue">Air Freight</a>
+                    <a href="SeaFreight.html" class="block px-6 py-1 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-polaris-blue">Sea Freight</a>
+                    <a href="RoadFreight.html" class="block px-6 py-1 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-polaris-blue">Road Freight</a>
+                    <a href="Warehouse.html" class="block px-6 py-1 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-polaris-blue">Warehouse</a>
+                </div>
+                <a href="About.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-polaris-blue hover:text-white">About</a>
+                <a href="Contact.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-polaris-blue hover:text-white">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="py-12 px-4 sm:px-6 lg:px-8">
+
+        <!-- Banner Image Placeholder (Road Freight theme) -->
+        <div class="max-w-7xl mx-auto mb-10">
+            <img src="road.jpg" 
+                 alt="Road Freight Services Banner" 
+                 class="w-full rounded-xl card-shadow transition duration-500 ease-in-out transform hover:scale-[1.01] h-64 md:h-96 object-cover">
+        </div>
+
+        <!-- Road Freight Description Container -->
+        <div class="max-w-4xl mx-auto p-8 bg-white rounded-xl card-shadow border-l-4 border-polaris-blue">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-4 text-center">
+                <span class="border-b-4 border-polaris-blue pb-1">Road Freight: Reliable Inland Transport</span>
+            </h1>
+            
+            <div class="text-center mt-6 space-y-6">
+                <p class="text-xl text-gray-600 font-light leading-relaxed">
+                    Polaris Shipping Line provides **reliable road freight services** that ensure your cargo moves seamlessly across regions. Our extensive network and fleet capabilities allow us to deliver flexible, timely, and secure transportation solutions tailored to your specific needs.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed italic border-t pt-4">
+                    Committed to safety and customer satisfaction, we prioritize **transparency and communication** throughout the shipping process. Trust Polaris for efficient road logistics that keep your supply chain on track, no matter the distance.
+                </p>
+            </div>
+
+            <!-- Service Buttons (Road Freight highlighted) -->
+            <div class="flex flex-wrap justify-center mt-10 gap-4">
+                <a href="AirFreight.html" class="px-6 py-3 bg-polaris-dark text-white text-lg font-semibold rounded-full shadow-md hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
+                    Air Freight
+                </a>
+                <a href="RoadFreight.html" class="px-6 py-3 bg-polaris-blue text-white text-lg font-semibold rounded-full shadow-md hover:bg-blue-600 transition-all duration-300 transform hover:scale-105">
+                    Road Freight
+                </a>
+                <a href="SeaFreight.html" class="px-6 py-3 bg-polaris-dark text-white text-lg font-semibold rounded-full shadow-md hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
+                    Sea Freight
+                </a>
+                <a href="Warehouse.html" class="px-6 py-3 bg-polaris-dark text-white text-lg font-semibold rounded-full shadow-md hover:bg-gray-700 transition-all duration-300 transform hover:scale-105">
+                    Warehouse
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 py-6 bg-gray-800 text-white">
+        <div class="text-center text-sm">
+            &copy; <span id="current-year"></span> POLARIS. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript for Mobile Menu Toggle and Dynamic Year -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Mobile Menu Toggle
+            if (menuButton && mobileMenu) {
+                menuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('open');
+                });
+            }
+
+            // Dynamic Year for Footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
